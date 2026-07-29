@@ -1,4 +1,4 @@
-﻿namespace HoodQuest.Core.DataStrunctures;
+﻿namespace HoodQuest.Core.DataStructures;
 
 internal class MaxHeap<T> where T : IComparable<T>
 {
