@@ -1,5 +1,5 @@
 ﻿using HoodQuest.Helpers;
-namespace HoodQuest.Core.DataStructures;
+namespace HoodQuest.Core.DataStrunctures;
 
 internal class HashTable<TKey, TValue>
 {

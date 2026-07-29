@@ -1,4 +1,4 @@
-﻿namespace HoodQuest.Core.DataStructures;
+﻿namespace HoodQuest.Core.DataStrunctures;
 
 internal class BST<T> where T : IComparable<T>
 {
