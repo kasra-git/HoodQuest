@@ -71,109 +71,6 @@ internal static class GameDisplay
         }
 
         Console.WriteLine();
-        string[] mapLines =
-        [
-            "           ",
-            "          /                  \\",
-            "         3                    1",
-            "        /                      \\",
-            "       ",
-            "              /         | \\",
-            "             /          |  \\",
-            "            /6          |5  \\4",
-            "           /            |    \\",
-            "          /             |     \\",
-            "        ",
-            "          \\       \\            |",
-            "           \\       \\           |",
-            "            \\5      \\3         |1",
-            "             \\       \\         |",
-            "              \\       \\        |",
-            "               ",
-            "              /         \\       \\",
-            "             /3          \\4      \\6",
-            "            /             \\       \\",
-            "           ",
-            "                     \\            /",
-            "                      \\          /",
-            "                       \\5       /3",
-            "                        \\      /",
-            "                         \\    /",
-            "                           "
-        ];
-
-        int[][] vertices =
-        [
-            [2, 3, 4],
-            [],
-            [],
-            [],
-            [1, 6, 7, 5],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [8, 9, 10, 11],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [13, 14, 15],
-            [],
-            [],
-            [],
-            [12, 16, 17, 18],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [19]
-        ];
-
-        int lineIndex = 0;
-        int pos = 0;
-
-        foreach (var line in mapLines)
-        {
-            if (vertices[lineIndex].Length > 0)
-            {
-                Console.Write(line);
-                foreach (int v in vertices[lineIndex])
-                {
-                    P(v);
-                    if (pos < vertices[lineIndex].Length - 1)
-                    {
-                        // Find the separator between vertices
-                        string[] separators = [" ──2── ", " ──5── ", " ──6── ", " ──4── ", " ──3── ", " ──3── ", " ──2── ", " ──3── ", " ──1── ", " ──2── ", " ──2── ", " ──5── ", " ──2── "];
-                        // This simplification is getting complex - let's keep the original drawing logic
-                    }
-                }
-            }
-            else
-            {
-                Console.WriteLine(line);
-            }
-            lineIndex++;
-        }
-    }
-
-    // Revert to original drawing method for clarity - the map is too complex to simplify safely
-    private static void DrawMapOriginal(int playerPos, int wolfPos)
-    {
-        string GetDisplay(int v) => v == playerPos && v == wolfPos ? "⚔" : v == playerPos ? "👧" : v == wolfPos ? "🐺" : v == 19 ? "🏠" : MyGraph.GetVertexLabel(v);
-        ConsoleColor GetColor(int v) => v == playerPos && v == wolfPos ? ConsoleColor.Magenta : v == playerPos ? ConsoleColor.Green : v == wolfPos ? ConsoleColor.Red : v == 19 ? ConsoleColor.Yellow : _recommendedPath.Contains(v) ? ConsoleColor.DarkYellow : ConsoleColor.Cyan;
-
-        void P(int v)
-        {
-            Console.ForegroundColor = GetColor(v);
-            Console.Write(GetDisplay(v));
-            Console.ResetColor();
-        }
-
-        Console.WriteLine();
         Console.Write("           ");
         P(2);
         Console.Write(" ──2── ");
@@ -244,8 +141,7 @@ internal static class GameDisplay
 
     private static void DrawInfoBox(int playerPos, int wolfPos, int score)
     {
-        string line = "───────────────────────────────────────────────────────────────";
-        Console.WriteLine(line);
+        Console.WriteLine("───────────────────────────────────────────────────────────────");
         Console.Write("│  ");
         Console.ForegroundColor = ConsoleColor.Green;
         Console.Write("👧");
@@ -266,6 +162,6 @@ internal static class GameDisplay
         Console.Write($"⭐ Score: {score}");
         Console.WriteLine();
         Console.ResetColor();
-        Console.WriteLine(line);
+        Console.WriteLine("───────────────────────────────────────────────────────────────");
     }
 }
