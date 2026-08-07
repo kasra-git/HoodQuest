@@ -222,7 +222,8 @@ Breadth-First Search (BFS) is a graph traversal algorithm that explores nodes le
 
 ```bash
 git clone [url]    // Clone the repository
-cd HoodQuest                   
+cd HoodQuest
+dotnet add package Microsoft.Data.Sqlite   // Download sqlite nuget package   
 dotnet run         // Run the game
 ```
 ---
