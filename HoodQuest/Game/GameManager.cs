@@ -86,7 +86,7 @@ internal class GameManager
         if (!IsAdjacent(_player.Position, targetVertex))
             return false;
 
-        // ✅ Save state BEFORE making any changes
+        // Save state BEFORE making any changes
 
         int dijkstraNext = GetDijkstraNextVertex();
         _player.Position = targetVertex;
@@ -140,14 +140,14 @@ internal class GameManager
         CurrentState.CurrentScore += Constants.WIN_BONUS_POINTS;
         _player.IsWinner = true;
 
-        // ✅ Don't end game immediately - just mark as game over
+        // Don't end game immediately - just mark as game over
         IsGameOver = true;
         GameResult = "win";
         CurrentState.IsGameOver = true;
         CurrentState.Result = "win";
         FinalScore = _player.Score;
 
-        // ✅ Store the result message to display on map
+        // Store the result message to display on map
         GameDisplay.SetGameResult($"🎉 CONGRATULATIONS! You reached Grandma's house! Final Score: {FinalScore}", ConsoleColor.Green);
 
         return true;
@@ -158,14 +158,14 @@ internal class GameManager
         if (_player.Position != _wolf.Position)
             return false;
 
-        // ✅ Don't end game immediately - just mark as game over
+        // Don't end game immediately - just mark as game over
         IsGameOver = true;
         GameResult = "lose";
         CurrentState.IsGameOver = true;
         CurrentState.Result = "lose";
         FinalScore = _player.Score;
 
-        // ✅ Store the result message to display on map
+        // Store the result message to display on map
         GameDisplay.SetGameResult("😱 Oh no! The wolf caught you! Press any key to continue...", ConsoleColor.Red);
 
         return true;
