@@ -156,7 +156,7 @@ HoodQuest/
 
 ## Leaderboard Preview
 
-![Leaderboard](HoodQuest/ScreenShots/Leaderboard.png)
+![Leaderboard](HoodQuest/ScreenShots/LeaderBoard.png)
 
 *The leaderboard displays the player with the highest score, fetched efficiently using the MaxHeap data structure.*
 
